@@ -52,7 +52,7 @@
 		<div class="body-container">
 			<div class="container">
 				<div id="entrance" class="text-center animate__animated animate__fadeIn">
-					<h1><pre>$ ssh Owen-Jiang@expository<span class="text-blink">█</span></pre></h1>
+					<h1><pre>$ ssh root@expository<span class="text-blink">█</span></pre></h1>
 					<sub class="keyboard">[ENTER] to log in and view expository...</sub>
 					<button id="enter-button" class="btn btn-outline-light touch-button" type="button"><i class="bi bi-arrow-return-left"></i><br><span class="menu-button-text">Enter Expo</span></button>
 					<button id="reload-button" class="btn btn-outline-light touch-button" type="button"><i class="bi bi-arrow-clockwise"></i><br><span class="menu-button-text">Reload</span></button>
@@ -166,7 +166,7 @@
 					<hr><br>
 					<figure class="darkened-box">
 						<blockquote class="blockquote">
-							<p><span id="motd"></span><a href="https://jiang.people.caltech.edu/new-updates-coming-when-you-least-expect-them">.</a></p>
+							<p><span id="motd"></span></p>
 						</blockquote>
 						<figcaption class="blockquote-footer">
 							what your eyes just read
@@ -219,6 +219,9 @@
 							<li class="nav-item">
 								<button type="button" class="btn touch-button" id="blog-touch-button" aria-pressed="false">Blog</button>
 							</li>
+							<li class="nav-item">
+								<button type="button" class="btn touch-button" id="notes-touch-button">Notes</button>
+							</li>
 						</ul>
 					</nav>
 					<br>
@@ -231,6 +234,7 @@
 							<span class="keyboard" data-bs-toggle="tooltip" data-bs-title="Press Ctrl+L to toggle Thoughts"><mark>^L</mark> </span><button type="button" id="thoughts-button" class="btn btn-link shortcut-button keyboard" aria-pressed="false">Thoughts</button>
 							<span class="keyboard" data-bs-toggle="tooltip" data-bs-title="Press Ctrl+M to toggle Music"><mark>^M</mark> </span><button type="button" id="music-button" class="btn btn-link shortcut-button keyboard" aria-pressed="false">Music</button>
 							<span class="keyboard" data-bs-toggle="tooltip" data-bs-title="Press Ctrl+B to toggle Blog"><mark>^B</mark> </span><button type="button" id="blog-button" class="btn btn-link shortcut-button keyboard" aria-pressed="false">Blog</button>
+							<span class="keyboard" data-bs-toggle="tooltip" data-bs-title="Press Ctrl+; to open Notes in a new tab"><mark>^;</mark> </span><button type="button" id="notes-button" class="btn btn-link shortcut-button keyboard">Notes</button>
 						</pre>
 					</div>
 				</div>
@@ -584,9 +588,9 @@
 						<div class="col">
 							<div class="card border-light">
 								<div class="card-body text-white">
-									<h5 class="card-title"><i class="bi bi-bar-chart-line-fill"></i> Course Notes</h5>
+									<h5 class="card-title"><i class="bi bi-file-text-fill"></i> Course Notes</h5>
 									<p class="card-text">My own academic musings and takes on the things I've learned</p>
-									<a href="https://jiang.people.caltech.edu/" class="btn btn-outline-light stretched-link">Travel over there</a>
+									<a href="./notes/" class="btn btn-outline-light stretched-link">Travel there...</a>
 								</div>
 							</div>
 						</div>
@@ -1101,6 +1105,14 @@
 				});
 			});
 
+			function openNotes() {
+				window.open("./notes/", "_blank", "noopener");
+			}
+
+			["notes-button", "notes-touch-button"].forEach(function(buttonId) {
+				document.getElementById(buttonId).addEventListener("click", openNotes);
+			});
+
 			function getVisibleProtectedDocumentForm() {
 				return Array.from(document.querySelectorAll(".protected-document-form")).find(function(form) {
 					return form.offsetParent !== null;
@@ -1125,6 +1137,10 @@
 				if (event.ctrlKey && event.key === 'd') {
 					event.preventDefault();
 					exitHouse();
+				}
+				if (isHouseOpen() && event.ctrlKey && event.key === ";") {
+					event.preventDefault();
+					openNotes();
 				}
 				if (isHouseOpen()) {
 					Object.entries(houseViews).forEach(function([viewName, view]) {
