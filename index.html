@@ -178,7 +178,7 @@
 
 				<div id="contact" style="display: none;" class="transient">
 					<br>
-					Boundary conditions have determined that globally- and temporally-optimized contact methods are email and <a href="https://www.linkedin.com/in/owenwjiang/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+					The best way to get in touch with me is through email. While I do have a <a href="https://www.linkedin.com/in/owenwjiang/" target="_blank" rel="noopener noreferrer">LinkedIn</a>, I never check it.
 					<br><br>
 					<address class="d-inline-flex align-items-start">
 						<i class="bi bi-envelope-at me-2"></i>
@@ -540,8 +540,8 @@
 									<a href="https://ieeexplore.ieee.org/document/11104654" class="btn btn-outline-light">OCEANS 2025 Brest</a>
 									<a href="https://ieeexplore.ieee.org/document/10765669" class="btn btn-outline-light">IEEE MetroSea 2024</a>
 									<a href="https://www.oxjournal.org/human-centred-design-improvements-for-avs/" class="btn btn-outline-light">Human-Centred Design Improvements for Autonomous Self-Driving Vehicles</a>
-									<a href="https://www.dropbox.com/scl/fi/k5muue8xggu8qbl36t2dr/Invariant_properties_of_inertial_reference_frames.pdf?rlkey=gcissiuq4h71g46a462ozovhp&st=umbo3ec5&dl=0" class="btn btn-outline-light">Invariant properties of inertial reference frames</a>
-									<a href="https://www.dropbox.com/scl/fi/jez0vaj33old95yr1h6xu/On_results_provable_with_ordinals_but_unprovable_with_Peano_arithmetic.pdf?rlkey=mpva0yf8mcpd1ai0d92mqf7wu&st=n3a1tizi&dl=0" class="btn btn-outline-light">On results provable with ordinals but unprovable with Peano arithmetic</a>
+									<a href="./files/Invariant_properties_of_inertial_reference_frames.pdf" class="btn btn-outline-light">Invariant properties of inertial reference frames</a>
+									<a href="./files/On_results_provable_with_ordinals_but_unprovable_with_Peano_arithmetic.pdf" class="btn btn-outline-light">On results provable with ordinals but unprovable with Peano arithmetic</a>
 								</div>
 							</div>
 						</div>
@@ -581,11 +581,20 @@
 								</div>
 							</div>
 						</div>
+						<div class="col">
+							<div class="card border-light">
+								<div class="card-body text-white">
+									<h5 class="card-title"><i class="bi bi-bar-chart-line-fill"></i> Course Notes</h5>
+									<p class="card-text">My own academic musings and takes on the things I've learned</p>
+									<a href="https://jiang.people.caltech.edu/" class="btn btn-outline-light stretched-link">Travel over there</a>
+								</div>
+							</div>
+						</div>
 					</div>
 				</div>
 
 				<div id="thoughts" style="display: none;" class="transient">
-					<br>
+					<!-- <br>
 					<h1>Why not<strong>?</strong></h1>
 					<p>
 						We all have lots of thoughts and ideas and opinions and viewpoints. Every day, we make choices based on these factors, and they occasionally lead to interesting events and novel things.
@@ -602,25 +611,17 @@
 						<figcaption class="blockquote-footer" style="font-size: 1.75em;">
 							MotivationalQuotes.com
 						</figcaption>
-					</figure>
+					</figure> -->
+					<p>
+						Currently pondering: efficiency of research.
+					</p>
 				</div>
 
 				<div id="music" style="display: none;" class="transient">
 					<br>
-					The following vibrational recommendations are most appropriate on a Terran atmosphere. Excuse YouTube load times.
+					The following vibrational recommendations are most appropriate on a Terran atmosphere. Click an item to be directed to the corresponding YouTube link.
 					<br>
-					<br>
-					<div id="music-carousel" class="carousel slide carousel-fade">
-						<div class="carousel-inner"></div>
-						<button class="carousel-control-prev" type="button" data-bs-target="#music-carousel" data-bs-slide="prev">
-							<span class="carousel-control-prev-icon" aria-hidden="true"></span>
-							<span class="visually-hidden">Previous</span>
-						</button>
-						<button class="carousel-control-next" type="button" data-bs-target="#music-carousel" data-bs-slide="next">
-							<span class="carousel-control-next-icon" aria-hidden="true"></span>
-							<span class="visually-hidden">Next</span>
-						</button>
-					</div>
+					<div id="music-list" class="list-group"></div>
 				</div>
 
 				<div id="blog" style="display: none;" class="transient">
@@ -1366,107 +1367,74 @@
 			setInterval(updateStatusIcon, 60000);
 			initializeTooltips(document);
 
-			const musicVideoIds = [
-				"rvYZ7xkyCiU",
-				"QoHj94hzDTY",
-				"ukzcYjd5HOk",
-				"5JHiVNUwQU0",
-				"dHXC_ahjtEE",
-				"DeKLpgzh-qQ",
-				"lGFEqEFJ410",
-				"UnIhRpIT7nc",
-				"AVRF8B504GE",
-				"5GUaMOpfmr8",
-				"t7MBzMP4OzY",
-				"Ol1o3dgPIbI",
-				"Woorod1gJ_w",
-				"p2Irc9NPCtk",
-				"F64yFFnZfkI",
-				"t75qlQPXJGw",
-				"3boAXwh_LVU",
-				"CvmlXN8Im3s",
-				"QkRiGoWESqM",
-				"ekr2nIex040",
-				"kmIoUFznka0",
-				"SX_ViT4Ra7k",
-				"D6DVTLvOupE",
-				"6xfSInLocHQ",
-				"D9H--94-gxE",
-				"Vq78sNYsDHY",
-				"5-I1lT6Jbdo",
-				"fhTFysCtF6g",
-				"ELZ6ob7RI0I",
-				"Au0vcSzxIgA",
-				"jQeivAcNGXU",
-				"7HgJIAUtICU",
-				"M1ZhEwO19yo",
-				"ng5rE7s-AMU",
-				"9oDZ2vN9XF0",
-				"2pGapEXcn30",
-				"J_Ztjt7JuUY",
-				"XDkx_l04TkU"
+			const musicTracks = [
+				{"id": "rvYZ7xkyCiU", "title": "Mewmore // New Bark Town (Pokémon Gold & Silver Remix)", "author": "Mewmore"},
+				{"id": "QoHj94hzDTY", "title": "Joe Hisaishi - Castle in the Sky", "author": "Sébastien Mercier"},
+				{"id": "ukzcYjd5HOk", "title": "A Trip to Alivel Mall - Kirby and the Forgotten Land OST [012]", "author": "J.O.E. VGM"},
+				{"id": "5JHiVNUwQU0", "title": "幸福船  feat. 初音ミク / Seeka .", "author": "Seeka ."},
+				{"id": "dHXC_ahjtEE", "title": "Chinozo 'グッバイ宣言' feat.FloweR", "author": "Chinozo"},
+				{"id": "DeKLpgzh-qQ", "title": "稲葉曇『ロストアンブレラ』Vo. 歌愛ユキ", "author": "稲葉曇"},
+				{"id": "lGFEqEFJ410", "title": "ツユ - 過去に囚われている MV", "author": "ツユ"},
+				{"id": "UnIhRpIT7nc", "title": "稲葉曇『ラグトレイン』Vo. 歌愛ユキ", "author": "稲葉曇"},
+				{"id": "AVRF8B504GE", "title": "*Luna - アトラクトライト (Attract Light) feat.ゆある 【2021.1.28小説発売!!】", "author": "*Luna"},
+				{"id": "5GUaMOpfmr8", "title": "ロクデナシ「ただ声一つ」/ Rokudenashi - One Voice【Official Music Video】", "author": "ロクデナシ"},
+				{"id": "t7MBzMP4OzY", "title": "ヨルシカ - ヒッチコック (MUSIC VIDEO)", "author": "ヨルシカ / n-buna Official"},
+				{"id": "Ol1o3dgPIbI", "title": "ロクデナシ「スピカ」/ Rokudenashi - Spica【Official Music Video】", "author": "ロクデナシ"},
+				{"id": "Woorod1gJ_w", "title": "【オリジナルPV】 小さな恋のうた ／ MONGOL800(cover) by天月", "author": "天月-あまつき-YouTube Official Channel"},
+				{"id": "p2Irc9NPCtk", "title": "とあ - ツギハギスタッカート - ft.初音ミク ( Toa - Patchwork Staccato - ft.Hatsune Miku )", "author": "- Toa Official -"},
+				{"id": "F64yFFnZfkI", "title": "ヨルシカ - 言って。(Music Video)", "author": "ヨルシカ / n-buna Official"},
+				{"id": "t75qlQPXJGw", "title": "ヨルシカ - 千鳥（OFFICIAL VIDEO）", "author": "ヨルシカ / n-buna Official"},
+				{"id": "3boAXwh_LVU", "title": "Song That Might Play When You Love Somebody", "author": "Chocominh"},
+				{"id": "CvmlXN8Im3s", "title": "《太陽計畫93開幕音樂會》李克勤 (Hacken Lee) -〈紅日〉Live 1080p", "author": "Y.C.L"},
+				{"id": "QkRiGoWESqM", "title": "Dear Vienna", "author": "Owl City - Topic"},
+				{"id": "ekr2nIex040", "title": "ROSÉ & Bruno Mars - APT. (Official Music Video)", "author": "ROSÉ"},
+				{"id": "kmIoUFznka0", "title": "Aimee Carty- Never Met at All (Official Video)", "author": "Aimee Carty"},
+				{"id": "SX_ViT4Ra7k", "title": "米津玄師  Kenshi Yonezu  - Lemon", "author": "Kenshi Yonezu  米津玄師"},
+				{"id": "D6DVTLvOupE", "title": "Yukopi - 強風オールバック (feat.歌愛ユキ)", "author": "Yukopi"},
+				{"id": "6xfSInLocHQ", "title": "Yukopi - とうきょう (feat.歌愛ユキ)", "author": "Yukopi"},
+				{"id": "D9H--94-gxE", "title": "オレンジスケール - 長瀬有花 (Official Video)", "author": "長瀬有花 / Yuka Nagase"},
+				{"id": "Vq78sNYsDHY", "title": "Time Adventure (Cover) – MathematicPony", "author": "MathematicPony"},
+				{"id": "5-I1lT6Jbdo", "title": "Yaelokre - Harpy Hare 𓆱 (Illustrated Song)", "author": "Yaelokre"},
+				{"id": "fhTFysCtF6g", "title": "ヨルシカ - アポリア（OFFICIAL VIDEO）", "author": "ヨルシカ / n-buna Official"},
+				{"id": "ELZ6ob7RI0I", "title": "THIS IS BISMUTH ♥︎", "author": "katyj98"},
+				{"id": "Au0vcSzxIgA", "title": "Galileo Galilei - リトライ (Official Music Video)", "author": "Galileo Galilei Official"},
+				{"id": "jQeivAcNGXU", "title": "Equation", "author": "Hans Zimmer - Topic"},
+				{"id": "7HgJIAUtICU", "title": "【第75回NHK紅白歌合戦 歌唱曲】踊り子 / Vaundy：MUSIC VIDEO", "author": "Vaundy"},
+				{"id": "M1ZhEwO19yo", "title": "[On My Way] feat.  @WeatherWitch (Gwain Saga, Ami gif song)", "author": "Robotprins"},
+				{"id": "ng5rE7s-AMU", "title": "范逸臣 Van Fan《無樂不作》（電影【海角七號 Cape No. 7】主題曲 范逸臣、田中千繪 主演）官方MV (Official Music Video)", "author": "Golden Era 金曲年代"},
+				{"id": "9oDZ2vN9XF0", "title": "13. Field of Hopes and Dreams (DELTARUNE Chapter 1 Soundtrack) - Toby Fox", "author": "Toby Fox"},
+				{"id": "2pGapEXcn30", "title": "Tarrey Town (The Legend of Zelda: Breath of the Wild OST)", "author": "Peaches Lamb"},
+				{"id": "J_Ztjt7JuUY", "title": "Grieg plays his 'Wedding Day at Troldhaugen' (1903)", "author": "theoshow2"},
+				{"id": "XDkx_l04TkU", "title": "Tchaikovsky – The Seasons: February (Carnival) | Piano & Orchestra", "author": "Georgii Cherkin"}
 			];
 
-			function musicSlide(ratio) {
-				if (!ratio || ratio.dataset.loaded === "true") {
+			function musicList() {
+				const list = document.getElementById("music-list");
+
+				if (!list) {
 					return;
 				}
 
-				const iframe = document.createElement("iframe");
-				iframe.src = "https://www.youtube-nocookie.com/embed/" + ratio.dataset.videoId;
-				iframe.title = "YouTube video player";
-				iframe.loading = "lazy";
-				iframe.setAttribute("frameborder", "0");
-				iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
-				iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-				iframe.allowFullscreen = true;
+				musicTracks.forEach(function(track) {
+					const link = document.createElement("a");
+					link.className = "list-group-item list-group-item-action";
+					link.href = "https://www.youtube.com/watch?v=" + track.id;
+					link.target = "_blank";
+					link.rel = "noopener noreferrer";
+					link.textContent = track.title;
 
-				ratio.appendChild(iframe);
-				ratio.dataset.loaded = "true";
-			}
-
-			function unMusicSlide(ratio) {
-				if (!ratio || ratio.dataset.loaded !== "true") {
-					return;
-				}
-
-				ratio.replaceChildren();
-				delete ratio.dataset.loaded;
-			}
-
-			function musicCarousel() {
-				const musicCarousel = document.getElementById("music-carousel");
-				const carouselInner = musicCarousel && musicCarousel.querySelector(".carousel-inner");
-
-				if (!carouselInner || !musicVideoIds.length) {
-					return;
-				}
-
-				const activeIndex = Math.floor(Math.random() * musicVideoIds.length);
-
-				musicVideoIds.forEach(function(videoId, index) {
-					const item = document.createElement("div");
-					item.className = "carousel-item" + (index === activeIndex ? " active" : "");
-
-					const ratio = document.createElement("div");
-					ratio.className = "ratio ratio-16x9";
-					ratio.dataset.videoId = videoId;
-
-					item.appendChild(ratio);
-					carouselInner.appendChild(item);
-
-					if (index === activeIndex) {
-						musicSlide(ratio);
+					if (track.author) {
+						const author = document.createElement("small");
+						author.className = "text-body d-block";
+						author.textContent = track.author;
+						link.appendChild(author);
 					}
-				});
 
-				musicCarousel.addEventListener("slide.bs.carousel", function(event) {
-					unMusicSlide(event.from !== undefined && carouselInner.children[event.from] && carouselInner.children[event.from].querySelector(".ratio"));
-					musicSlide(event.relatedTarget && event.relatedTarget.querySelector(".ratio"));
+					list.appendChild(link);
 				});
 			}
 
-			musicCarousel();
+			musicList();
 
 			const blogPostSlugs = ["000", "001"];
 			const blogTags = ["meta"];

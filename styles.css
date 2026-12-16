@@ -744,6 +744,22 @@ footer {
 	border-color: #fdb515;
 }
 
+#music-list .list-group-item-action {
+	background-color: #ff6c0c;
+	border-color: #ff6c0c;
+	color: black;
+}
+
+#music-list .list-group-item-action small {
+	color: inherit !important;
+	opacity: 0.75;
+}
+
+#music-list .list-group-item-action:hover {
+	background-color: #fdb515;
+	border-color: #fdb515;
+}
+
 .blog-tag {
 	margin: 0 0.5rem 0.5rem 0;
 }
