@@ -71,7 +71,7 @@
 
 .bg-jet {
 	background-color: var(--jet);
-	color: #fffdff;
+	color: #6fdff;
 }
 
 .bg-blue {
@@ -106,6 +106,22 @@
 .bg-red {
 	background-color: var(--red);
 	color: #fffdff;
+}
+
+.bg-caltech-gold {
+	background-color: var(--caltech-gold);
+}
+
+.bg-berkeley-blue {
+	background-color: var(--berkeley-blue);
+}
+
+.bg-harvard-red {
+	background-color: var(--harvard-red);
+}
+
+.bg-stanford-red {
+	background-color: var(--stanford-red);
 }
 
 .bg-gold-gradient {
@@ -169,19 +185,22 @@
 
 :root {
 
-	--gold: #cbd4c2;
+	--gold: #e1b24d;
 	--jet: #1a1d20;
 	--blue: #247ba0;
 	--green: #6aaa61;
 	--silver: #c9c9c9;
-	--fuchsia: #cd9fcc;
+	--fuchsia: #93267d;
 	--purple: #631a86;
 	--indigo: #3234a8;
 	--red: #a52a2a;
 
 	--california-gold: #fdb515;
+	--caltech-gold: #ff6c0c;
 	--berkeley-blue: #003262;
 	--metallic-gold: #bc9b6a;
+	--harvard-red: #a41034;
+	--stanford-red: #8c1515;
 
 	--title-gradient-entrance: repeating-linear-gradient(
 		135deg,
@@ -727,26 +746,28 @@ footer {
 	background-color: inherit;
 }
 
+/* .list-group-items */
+
 .list-group-item-action {
-	background-color: #003262;
-	border-color: #003262;
+	background-color: var(--berkeley-blue);
+	border-color: var(--berkeley-blue);
 	color: white;
 }
 
 .list-group-item.active {
-	background-color: #fdb515;
-	border-color: #fdb515;
+	background-color: var(--california-gold);
+	border-color: var(--california-gold);
 	color: black;
 }
 
 .list-group-item-action:not(.active):hover {
-	background-color: #fdb515;
-	border-color: #fdb515;
+	background-color: var(--california-gold);
+	border-color: var(--california-gold);
 }
 
 #music-list .list-group-item-action {
-	background-color: #ff6c0c;
-	border-color: #ff6c0c;
+	background-color: var(--caltech-gold);
+	border-color: var(--caltech-gold);
 	color: black;
 }
 
@@ -756,8 +777,25 @@ footer {
 }
 
 #music-list .list-group-item-action:hover {
-	background-color: #fdb515;
-	border-color: #fdb515;
+	background-color: var(--california-gold);
+	border-color: var(--california-gold);
+}
+
+#course-list-group .list-group-item-action {
+	background-color: var(--jet);
+	border-color: var(--jet);
+	color: white;
+}
+
+#course-list-group .list-group-item.active {
+	background-color: var(--purple);
+	border-color: var(--purple);
+	color: white;
+}
+
+#course-list-group .list-group-item-action:not(.active):hover {
+	background-color: var(--fuchsia);
+	border-color: var(--fuchsia);
 }
 
 .blog-tag {
@@ -765,9 +803,31 @@ footer {
 }
 
 .blog-tag.active, .blog-tag.active:hover {
-	background-color: #fdb515;
-	border-color: #fdb515;
+	background-color: var(--california-gold);
+	border-color: var(--california-gold);
 	color: black;
+}
+
+#course-tags .course-tag,
+#course-tags .course-tag:hover,
+#course-tags .course-tag:focus-visible,
+#course-tags .course-tag:active,
+#course-tags .course-tag.active {
+	margin: 0;
+	background-color: transparent;
+	border: 1px solid white;
+	color: white;
+	transition: background-color 0.1s linear, border-color 0.1s linear;
+}
+
+#course-tags .course-tag:hover,
+#course-tags .course-tag:focus-visible {
+	background-color: rgba(255, 255, 255, 0.1);
+}
+
+#course-tags .course-tag.active {
+	background-color: var(--tag-color);
+	border-color: var(--tag-color);
 }
 
 .small.active {
