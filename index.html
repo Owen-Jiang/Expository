@@ -32,12 +32,55 @@
 		<!-- KaTeX -->
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
 
+		<!-- Math settings shared by the whole page: $...$ is inline, $$...$$ is display -->
+		<script>
+			window.mathOptions = {
+				delimiters: [
+					{ left: "$$", right: "$$", display: true },
+					{ left: "\\[", right: "\\]", display: true },
+					{ left: "\\(", right: "\\)", display: false },
+					{ left: "$", right: "$", display: false }
+				],
+				throwOnError: false
+			};
+
+			// Swap math for placeholders so marked can't mangle _, *, \ inside it.
+			window.markedWithMath = function(markdown) {
+				if (!window.markedFootnoteReady) {
+					marked.use(markedFootnote());
+					window.markedFootnoteReady = true;
+				}
+
+				const math = [];
+				const protectedText = markdown.replace(
+					/(```[\s\S]*?```|`[^`\n]*`)|(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$(?!\s)[^$\n]+?(?<!\s)\$)/g,
+					function(whole, code, formula) {
+						if (code) {
+							return code;
+						}
+
+						math.push(formula);
+						return "@@MATH" + (math.length - 1) + "@@";
+					}
+				);
+
+				return marked.parse(protectedText).replace(/@@MATH(\d+)@@/g, function(whole, index) {
+					return math[Number(index)].replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+				});
+			};
+		</script>
+
         <!-- The loading of KaTeX is deferred to speed up page rendering -->
         <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
 
         <!-- To automatically render math in text elements, include the auto-render extension: -->
         <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"
-        onload="renderMathInElement(document.body);"></script>
+        onload="renderMathInElement(document.body, mathOptions);"></script>
+
+			<!-- Markdown rendering for blog posts -->
+			<script defer src="https://cdnjs.cloudflare.com/ajax/libs/marked/16.3.0/lib/marked.umd.min.js" integrity="sha512-V6rGY7jjOEUc7q5Ews8mMlretz1Vn2wLdMW/qgABLWunzsLfluM0FwHuGjGQ1lc8jO5vGpGIGFE+rTzB+63HdA==" crossorigin="anonymous"></script>
+			<script defer src="https://cdn.jsdelivr.net/npm/marked-footnote@1.4.0/dist/index.umd.js" integrity="sha384-sHC+QyIpvHS4DSRd70Nup3IflHD1acxfrItwZcKrMjpWo4SXfiGB7G7xTjMObOXD" crossorigin="anonymous"></script>
+			<script defer src="footnote-tooltips.js"></script>
 	</head>
 	<body>
 		<video class="background-video" autoplay muted loop playsinline aria-hidden="true">
@@ -1452,8 +1495,8 @@
 
 			musicList();
 
-			const blogPostSlugs = ["000", "001"];
-			const blogTags = ["meta"];
+			const blogPostSlugs = ["000", "001", "002"];
+			const blogTags = ["chill", "meta"];
 			const activeBlogTags = new Set();
 			let blogPosts = null;
 
@@ -1477,16 +1520,6 @@
 				});
 			}
 			
-			function orderBlogTagButtons() {
-				const container = document.getElementById("blog-tags");
-				Array.from(container.children).sort(function(a, b) {
-					return (b.classList.contains("active") - a.classList.contains("active")) ||
-						(blogTags.indexOf(a.textContent) - blogTags.indexOf(b.textContent));
-				}).forEach(function(button) {
-					container.appendChild(button);
-				});
-			}
-
 			function blogTagButtons() {
 				const container = document.getElementById("blog-tags");
 
@@ -1507,7 +1540,6 @@
 
 						button.classList.toggle("active", on);
 						button.setAttribute("aria-pressed", String(on));
-						orderBlogTagButtons();
 						filterBlogList();
 					});
 					container.appendChild(button);
@@ -1539,11 +1571,15 @@
 				blogPost.innerHTML = "<button type=\"button\" id=\"blog-back\" class=\"btn btn-outline-light mb-3\">&larr; Back</button>" +
 					"<h1>" + post.meta.title + "</h1>" +
 					"<p class=\"text-white-50\">" + post.meta.date + "</p>" +
-					marked.parse(post.body);
+					markedWithMath(post.body);
 				blogPost.style.display = "block";
 
 				if (window.renderMathInElement) {
-					renderMathInElement(blogPost);
+					renderMathInElement(blogPost, mathOptions);
+				}
+
+				if (window.footnoteTooltips) {
+					footnoteTooltips(blogPost);
 				}
 
 				document.getElementById("blog-back").addEventListener("click", function() {

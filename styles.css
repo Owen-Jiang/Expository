@@ -202,88 +202,6 @@
 	--harvard-red: #a41034;
 	--stanford-red: #8c1515;
 
-	--title-gradient-entrance: repeating-linear-gradient(
-		135deg,
-		#ffffff calc(0% + var(--title-phase)),
-		#a3a3a3 calc(25% + var(--title-phase)),
-		#262626 calc(50% + var(--title-phase)),
-		#800080 calc(75% + var(--title-phase)),
-		#ffffff calc(100% + var(--title-phase))
-	);
-	--title-gradient-about: repeating-linear-gradient(
-		90deg,
-		#fcf434 calc(0% + var(--title-phase)),
-		#ffffff calc(25% + var(--title-phase)),
-		#9c59d1 calc(50% + var(--title-phase)),
-		#2c2c2c calc(75% + var(--title-phase)),
-		#fcf434 calc(100% + var(--title-phase))
-	);
-	--title-gradient-contact: repeating-linear-gradient(
-		90deg,
-		#3da542 calc(0% + var(--title-phase)),
-		#a7d379 calc(20% + var(--title-phase)),
-		#ffffff calc(40% + var(--title-phase)),
-		#a9a9a9 calc(60% + var(--title-phase)),
-		#000000 calc(80% + var(--title-phase)),
-		#3da542 calc(100% + var(--title-phase))
-	);
-	--title-gradient-house: repeating-linear-gradient(
-		45deg,
-		#003262 calc(0% + var(--title-phase)),
-		#bc9b6a calc(33.3% + var(--title-phase)),
-		#fdb515 calc(66.7% + var(--title-phase)),
-		#003262 calc(100% + var(--title-phase))
-	);
-	--title-gradient-resume: repeating-linear-gradient(
-		45deg,
-		rgb(0, 0, 255) calc(0% + var(--title-phase)),
-		rgb(255, 215, 0) calc(33.3% + var(--title-phase)),
-		#1a1d20 calc(66.7% + var(--title-phase)),
-		rgb(0, 0, 255) calc(100% + var(--title-phase))
-	);
-	--title-gradient-cv: repeating-linear-gradient(
-		45deg,
-		#8c1515 calc(0% + var(--title-phase)),
-		#ffffff calc(33.3% + var(--title-phase)),
-		#1a1d20 calc(66.7% + var(--title-phase)),
-		#8c1515 calc(100% + var(--title-phase))
-	);
-	--title-gradient-journey: repeating-linear-gradient(
-		45deg,
-		#0000ff calc(0% + var(--title-phase)),
-		#ffffff calc(33.3% + var(--title-phase)),
-		#1a1d20 calc(66.7% + var(--title-phase)),
-		#0000ff calc(100% + var(--title-phase))
-	);
-	--title-gradient-projects: repeating-linear-gradient(
-		45deg,
-		#a31f36 calc(0% + var(--title-phase)),
-		#ffffff calc(33.3% + var(--title-phase)),
-		#2c2a29 calc(66.7% + var(--title-phase)),
-		#a31f36 calc(100% + var(--title-phase))
-	);
-	--title-gradient-thoughts: repeating-linear-gradient(
-		45deg,
-		#a31f34 calc(0% + var(--title-phase)),
-		#8a8b8c calc(33.3% + var(--title-phase)),
-		#ffffff calc(66.7% + var(--title-phase)),
-		#a31f34 calc(100% + var(--title-phase))
-	);
-	--title-gradient-music: repeating-linear-gradient(
-		45deg,
-		#ffffff calc(0% + var(--title-phase)),
-		#d6b896 calc(33.3% + var(--title-phase)),
-		#552e04 calc(66.7% + var(--title-phase)),
-		#ffffff calc(100% + var(--title-phase))
-	);
-	--title-gradient-blog: repeating-linear-gradient(
-		45deg,
-		#ffffff calc(0% + var(--title-phase)),
-		#000000 calc(33.3% + var(--title-phase)),
-		#888888 calc(66.7% + var(--title-phase)),
-		#ffffff calc(100% + var(--title-phase))
-	);
-	--title-gradient: var(--title-gradient-entrance);
 	--title-animation: flicker 10s steps(1, end) infinite, gradient-left 8s linear infinite;
 	--title-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 	--h1-size: min(5.1vw, 2.5rem);
@@ -375,6 +293,115 @@ nav {
 
 /* Title header in navbar-brand */
 #title {
+	/* The gradients live on #title itself, not :root. var(--title-phase) inside a custom
+	   property is resolved on the element that declares it, so declaring them on :root
+	   froze the phase at 0% and the colours never moved. */
+	--title-gradient-entrance: repeating-linear-gradient(
+		135deg,
+		#ffffff calc(0% + var(--title-phase)),
+		#a3a3a3 calc(25% + var(--title-phase)),
+		#262626 calc(50% + var(--title-phase)),
+		#800080 calc(75% + var(--title-phase)),
+		#ffffff calc(100% + var(--title-phase))
+	);
+	--title-gradient-about: repeating-linear-gradient(
+		90deg,
+		#fcf434 calc(0% + var(--title-phase)),
+		#ffffff calc(25% + var(--title-phase)),
+		#9c59d1 calc(50% + var(--title-phase)),
+		#2c2c2c calc(75% + var(--title-phase)),
+		#fcf434 calc(100% + var(--title-phase))
+	);
+	--title-gradient-contact: repeating-linear-gradient(
+		90deg,
+		#3da542 calc(0% + var(--title-phase)),
+		#a7d379 calc(20% + var(--title-phase)),
+		#ffffff calc(40% + var(--title-phase)),
+		#a9a9a9 calc(60% + var(--title-phase)),
+		#000000 calc(80% + var(--title-phase)),
+		#3da542 calc(100% + var(--title-phase))
+	);
+	--title-gradient-house: repeating-linear-gradient(
+		45deg,
+		#003262 calc(0% + var(--title-phase)),
+		#bc9b6a calc(33.3% + var(--title-phase)),
+		#fdb515 calc(66.7% + var(--title-phase)),
+		#003262 calc(100% + var(--title-phase))
+	);
+	--title-gradient-resume: repeating-linear-gradient(
+		45deg,
+		rgb(0, 0, 255) calc(0% + var(--title-phase)),
+		rgb(255, 215, 0) calc(33.3% + var(--title-phase)),
+		#1a1d20 calc(66.7% + var(--title-phase)),
+		rgb(0, 0, 255) calc(100% + var(--title-phase))
+	);
+	--title-gradient-cv: repeating-linear-gradient(
+		45deg,
+		#8c1515 calc(0% + var(--title-phase)),
+		#ffffff calc(33.3% + var(--title-phase)),
+		#1a1d20 calc(66.7% + var(--title-phase)),
+		#8c1515 calc(100% + var(--title-phase))
+	);
+	--title-gradient-journey: repeating-linear-gradient(
+		45deg,
+		#0000ff calc(0% + var(--title-phase)),
+		#ffffff calc(33.3% + var(--title-phase)),
+		#1a1d20 calc(66.7% + var(--title-phase)),
+		#0000ff calc(100% + var(--title-phase))
+	);
+	--title-gradient-projects: repeating-linear-gradient(
+		45deg,
+		#a31f36 calc(0% + var(--title-phase)),
+		#ffffff calc(33.3% + var(--title-phase)),
+		#2c2a29 calc(66.7% + var(--title-phase)),
+		#a31f36 calc(100% + var(--title-phase))
+	);
+	--title-gradient-thoughts: repeating-linear-gradient(
+		45deg,
+		#a31f34 calc(0% + var(--title-phase)),
+		#8a8b8c calc(33.3% + var(--title-phase)),
+		#ffffff calc(66.7% + var(--title-phase)),
+		#a31f34 calc(100% + var(--title-phase))
+	);
+	--title-gradient-music: repeating-linear-gradient(
+		45deg,
+		#ffffff calc(0% + var(--title-phase)),
+		#d6b896 calc(33.3% + var(--title-phase)),
+		#552e04 calc(66.7% + var(--title-phase)),
+		#ffffff calc(100% + var(--title-phase))
+	);
+	--title-gradient-blog: repeating-linear-gradient(
+		45deg,
+		#ffffff calc(0% + var(--title-phase)),
+		#000000 calc(33.3% + var(--title-phase)),
+		#888888 calc(66.7% + var(--title-phase)),
+		#ffffff calc(100% + var(--title-phase))
+	);
+	--title-gradient: var(--title-gradient-entrance);
+	--title-gradient-caltech: repeating-linear-gradient(
+		45deg,
+		#ff6c0c calc(0% + var(--title-phase)),
+		#f9be00 calc(5.26% + var(--title-phase)),
+		#f1d384 calc(10.53% + var(--title-phase)),
+		#e2cc00 calc(15.79% + var(--title-phase)),
+		#aba075 calc(21.05% + var(--title-phase)),
+		#aaa99f calc(26.32% + var(--title-phase)),
+		#9dae88 calc(31.58% + var(--title-phase)),
+		#73a950 calc(36.84% + var(--title-phase)),
+		#849895 calc(42.11% + var(--title-phase)),
+		#1e988a calc(47.37% + var(--title-phase)),
+		#005851 calc(52.63% + var(--title-phase)),
+		#003b4c calc(57.89% + var(--title-phase)),
+		#00a1df calc(63.16% + var(--title-phase)),
+		#76777b calc(68.42% + var(--title-phase)),
+		#c8c8c8 calc(73.68% + var(--title-phase)),
+		#644b78 calc(78.95% + var(--title-phase)),
+		#f54d80 calc(84.21% + var(--title-phase)),
+		#7a303f calc(89.47% + var(--title-phase)),
+		#e41937 calc(94.74% + var(--title-phase)),
+		#ff6c0c calc(100% + var(--title-phase))
+	);
+
 	display: inline-block;
 	position: fixed;
 	top: 2em;

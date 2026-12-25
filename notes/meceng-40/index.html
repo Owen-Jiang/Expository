@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<title>notes | 𝚎𝚡𝚙𝚘𝚜𝚒𝚝𝚘𝚛𝚢</title>
+		<title>MECENG 40 - Thermodynamics | notes | 𝚎𝚡𝚙𝚘𝚜𝚒𝚝𝚘𝚛𝚢</title>
 
 		<!-- Structure Substitution -->
 		<script src="https://code.jquery.com/jquery-4.1.0.js" integrity="sha256-P4IlcYIfOn3YB0zga4ZJhrt/OdwjOrKSQsdxQykVcM4=" crossorigin="anonymous"></script>
@@ -38,8 +38,16 @@
         <!-- To automatically render math in text elements, include the auto-render extension: -->
         <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"
         onload="renderMathInElement(document.body);"></script>
+		<!-- Markdown rendering for the notes -->
+		<script defer src="https://cdnjs.cloudflare.com/ajax/libs/marked/16.3.0/lib/marked.umd.min.js" integrity="sha512-V6rGY7jjOEUc7q5Ews8mMlretz1Vn2wLdMW/qgABLWunzsLfluM0FwHuGjGQ1lc8jO5vGpGIGFE+rTzB+63HdA==" crossorigin="anonymous"></script>
+		<script defer src="https://cdn.jsdelivr.net/npm/marked-footnote@1.4.0/dist/index.umd.js" integrity="sha384-sHC+QyIpvHS4DSRd70Nup3IflHD1acxfrItwZcKrMjpWo4SXfiGB7G7xTjMObOXD" crossorigin="anonymous"></script>
+		<script defer src="../../footnote-tooltips.js"></script>
+
+		<!-- GitBook-style notes layout -->
+		<link href="../gitbook.css" rel="stylesheet">
+		<script defer src="../gitbook.js"></script>
 	</head>
-	<body>
+	<body data-course="MECENG 40" data-name="Thermodynamics" data-term="Spring 2026" data-school="UC Berkeley">
 		<video class="background-video" autoplay muted loop playsinline aria-hidden="true">
 			<source src="../../media/background.mp4" type="video/mp4">
 		</video>
@@ -49,7 +57,8 @@
 			</div>
 		</nav>
 		<div class="body-container">
-			<div class="container">
+			<div class="container-fluid">
+				<div id="gitbook"></div>
 			</div>
 		</div>
 		<footer>
